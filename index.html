@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Ketteler — Descargar la app</title>
+<meta name="description" content="Descarga la aplicación de Casa Ketteler para registrar tu asistencia con reconocimiento facial. Solo para residentes.">
+
+<!-- Vista previa al compartir por WhatsApp / redes -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Casa Ketteler — Descargar la app">
+<meta property="og:description" content="App de registro de asistencia para los residentes de Casa Ketteler. Descarga e instala en tu celular Android.">
+<meta name="theme-color" content="#2e3b9e">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232e3b9e'/><path d='M50 24 L78 46 v30 a4 4 0 0 1-4 4 H26 a4 4 0 0 1-4-4 V46 Z' fill='none' stroke='white' stroke-width='7' stroke-linejoin='round'/><path d='M38 58 l8 8 16-16' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --indigo:      #2e3b9e;
+    --indigo-dark: #1e2a6b;
+    --indigo-soft: #eef1fb;
+    --green:       #1e8e3e;
+    --ink:         #1a1d26;
+    --ink-soft:    #5a6070;
+    --line:        #e4e7ef;
+    --card:        #ffffff;
+    --bg:          #f7f8fc;
+    --radius:      16px;
+    --shadow:      0 1px 2px rgba(16,24,64,.06), 0 8px 24px rgba(16,24,64,.06);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --indigo-soft: #1c2340;
+      --ink:         #eef0f6;
+      --ink-soft:    #a4abbd;
+      --line:        #2a3050;
+      --card:        #161a2c;
+      --bg:          #0f1220;
+      --shadow:      0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28);
+    }
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { width: 100%; max-width: 660px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- Encabezado ---------- */
+  .hero {
+    background: linear-gradient(160deg, var(--indigo) 0%, var(--indigo-dark) 100%);
+    color: #fff;
+    padding: 52px 0 72px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: auto -10% -60px -10%;
+    height: 120px;
+    background: var(--bg);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+  .hero > * { position: relative; z-index: 1; }
+
+  .logo {
+    width: 84px; height: 84px;
+    margin: 0 auto 18px;
+    display: block;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 22px;
+    padding: 15px;
+  }
+
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: clamp(1.7rem, 6vw, 2.3rem);
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+  .hero .sub { margin: 0; opacity: .85; font-size: 1.02rem; }
+
+  .pill {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 5px 14px;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 999px;
+  }
+
+  /* ---------- Tarjeta de descarga ---------- */
+  .download-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 24px;
+    margin-top: -40px;
+    text-align: center;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 17px 24px;
+    font-size: 1.09rem;
+    font-weight: 650;
+    font-family: inherit;
+    color: #fff;
+    background: var(--indigo);
+    border: none;
+    border-radius: 12px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s ease, transform .1s ease;
+  }
+  .btn:hover  { background: var(--indigo-dark); }
+  .btn:active { transform: scale(.985); }
+  .btn:focus-visible { outline: 3px solid #94a3ff; outline-offset: 2px; }
+  .btn svg { flex: none; }
+
+  .meta {
+    margin: 14px 0 0;
+    font-size: .87rem;
+    color: var(--ink-soft);
+  }
+  .meta strong { color: var(--ink); font-weight: 600; }
+
+  .notice {
+    display: none;
+    margin: 18px 0 0;
+    padding: 12px 14px;
+    font-size: .88rem;
+    text-align: left;
+    background: var(--indigo-soft);
+    border-radius: 10px;
+    color: var(--ink);
+  }
+  .notice.show { display: block; }
+
+  /* ---------- Secciones ---------- */
+  section { margin-top: 40px; }
+
+  h2 {
+    font-size: 1.16rem;
+    font-weight: 680;
+    margin: 0 0 16px;
+    letter-spacing: -.01em;
+  }
+
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .steps li {
+    counter-increment: s;
+    position: relative;
+    padding: 0 0 20px 46px;
+  }
+  .steps li::before {
+    content: counter(s);
+    position: absolute;
+    left: 0; top: 0;
+    width: 30px; height: 30px;
+    display: grid;
+    place-items: center;
+    font-size: .87rem;
+    font-weight: 700;
+    color: var(--indigo);
+    background: var(--indigo-soft);
+    border-radius: 50%;
+  }
+  /* línea que conecta los pasos */
+  .steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 15px; top: 34px; bottom: 6px;
+    width: 2px;
+    background: var(--line);
+  }
+  .steps b { font-weight: 650; }
+  .steps p { margin: 3px 0 0; font-size: .93rem; color: var(--ink-soft); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px;
+  }
+
+  .reqs { list-style: none; margin: 0; padding: 0; }
+  .reqs li {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    padding: 9px 0;
+    font-size: .94rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .reqs li:last-child { border-bottom: none; }
+  .reqs svg { flex: none; margin-top: 4px; color: var(--green); }
+
+  .warn {
+    margin-top: 16px;
+    padding: 14px 16px;
+    font-size: .9rem;
+    background: var(--indigo-soft);
+    border-left: 3px solid var(--indigo);
+    border-radius: 8px;
+  }
+  .warn b { display: block; margin-bottom: 2px; }
+
+  footer {
+    margin-top: 48px;
+    padding: 26px 0 34px;
+    text-align: center;
+    font-size: .84rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line);
+  }
+  footer p { margin: 3px 0; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M50 20 L80 44 v32 a5 5 0 0 1-5 5 H25 a5 5 0 0 1-5-5 V44 Z"
+            fill="none" stroke="#fff" stroke-width="6.5" stroke-linejoin="round"/>
+      <path d="M37 57 l9 9 18-18"
+            fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h1>Casa Ketteler</h1>
+    <p class="sub">App de registro de asistencia</p>
+    <span class="pill">Solo para residentes</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Descarga -->
+  <div class="download-card">
+    <a class="btn" href="CasaKetteler.apk" download="CasaKetteler.apk" id="btn">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/>
+      </svg>
+      Descargar la app
+    </a>
+    <p class="meta">
+      Android · versión <strong>1.0</strong> · <strong>6.8 MB</strong>
+    </p>
+    <p class="notice" id="notice">
+      💻 Parece que estás en una computadora. La app es <b>solo para celulares Android</b>:
+      abre esta misma página desde tu celular para instalarla.
+    </p>
+  </div>
+
+  <!-- Instalación -->
+  <section>
+    <h2>Cómo instalarla</h2>
+    <div class="card">
+      <ol class="steps">
+        <li>
+          <b>Toca «Descargar la app»</b>
+          <p>El archivo <code>CasaKetteler.apk</code> se guardará en tu celular.</p>
+        </li>
+        <li>
+          <b>Abre el archivo descargado</b>
+          <p>Desde la notificación de descarga o en <i>Archivos → Descargas</i>.</p>
+        </li>
+        <li>
+          <b>Permite la instalación</b>
+          <p>Android mostrará un aviso de seguridad porque la app no viene de Play Store.
+             Toca <i>Ajustes</i> y activa <i>«Permitir de esta fuente»</i>, luego vuelve atrás.
+             Es normal: la app la distribuye la propia residencia.</p>
+        </li>
+        <li>
+          <b>Toca «Instalar»</b>
+          <p>Si aparece «Play Protect no reconoce la app», elige <i>Instalar de todas formas</i>.</p>
+        </li>
+        <li>
+          <b>Inicia sesión</b>
+          <p>Usa el correo y la contraseña temporal que te entregó la administración.
+             Al entrar por primera vez deberás cambiar la contraseña.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Requisitos -->
+  <section>
+    <h2>Antes de empezar</h2>
+    <div class="card">
+      <ul class="reqs">
+        <li>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>
+          <span>Un celular con <b>Android 10 o superior</b>.</span>
+        </li>
+        <li>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>
+          <span>Estar <b>conectado al Wi-Fi de la residencia</b> al momento de marcar.</span>
+        </li>
+        <li>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>
+          <span>Tener una <b>cuenta creada por la administración</b>, con tus fotos registradas.</span>
+        </li>
+        <li>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>
+          <span>Permitir el acceso a la <b>cámara</b>, que se usa solo al registrar asistencia.</span>
+        </li>
+      </ul>
+
+      <div class="warn">
+        <b>La asistencia es presencial</b>
+        El registro solo funciona dentro de la residencia, conectado a su red Wi-Fi.
+        No es necesario tener datos móviles ni Internet.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p><b>Casa Ketteler</b> — Residencia Universitaria</p>
+  <p>Si tienes problemas para instalarla, comunícate con la administración.</p>
+</footer>
+
+<script>
+  // Aviso para quien abre la página desde una computadora.
+  if (!/Android/i.test(navigator.userAgent)) {
+    document.getElementById('notice').classList.add('show');
+  }
+</script>
+
+</body>
+</html>
