@@ -54,7 +54,13 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  .wrap { width: 100%; max-width: 660px; margin: 0 auto; padding: 0 20px; }
+  .wrap {
+    width: 100%; max-width: 660px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;               /* por encima del fondo animado */
+  }
 
   /* ---------- Encabezado ---------- */
   .hero {
@@ -72,8 +78,80 @@
     height: 120px;
     background: var(--bg);
     border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    /* Por debajo del contenido de la página: la tarjeta de descarga monta
+       sobre esta curva, así que no debe taparla. */
+    z-index: 1;
   }
-  .hero > * { position: relative; z-index: 1; }
+  .hero > .wrap { position: relative; z-index: 3; }
+
+  /* ---------- Fondo animado ---------- */
+
+  /* Capa 1: iconos que ascienden por toda la página (detrás de las tarjetas). */
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .bg-icon {
+    position: absolute;
+    bottom: -90px;
+    color: var(--indigo);
+    opacity: 0;
+    animation: riseUp linear infinite;
+    will-change: transform, opacity;
+  }
+  @media (prefers-color-scheme: dark) {
+    .bg-icon { color: #7d8bea; }
+  }
+  @keyframes riseUp {
+    0%   { transform: translateY(0)                        rotate(0deg);   opacity: 0; }
+    14%  { opacity: .07; }
+    86%  { opacity: .07; }
+    100% { transform: translateY(calc(-100vh - 180px))     rotate(16deg);  opacity: 0; }
+  }
+
+  /* Capa 2: iconos que flotan suavemente dentro del encabezado. */
+  .hero-deco {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-deco i {
+    position: absolute;
+    color: #fff;
+    opacity: .14;
+    animation: bob ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  @keyframes bob {
+    from { transform: translateY(6px)   rotate(-5deg); }
+    to   { transform: translateY(-14px) rotate(5deg); }
+  }
+
+  /* Resplandores que se desplazan lentamente, para dar profundidad. */
+  .hero-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(46px);
+    opacity: .5;
+    animation: drift ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(26px, -18px) scale(1.14); }
+  }
+
+  /* Quien pide menos movimiento recibe la página quieta. */
+  @media (prefers-reduced-motion: reduce) {
+    .bg-layer { display: none; }
+    .hero-deco i,
+    .hero-glow { animation: none; }
+  }
 
   .logo {
     width: 84px; height: 84px;
@@ -242,7 +320,18 @@
 </head>
 <body>
 
+<!-- Fondo animado: iconos que ascienden lentamente por toda la página. -->
+<div class="bg-layer" id="bgLayer" aria-hidden="true"></div>
+
 <header class="hero">
+  <!-- Decoración del encabezado: resplandores + iconos flotando. -->
+  <div class="hero-deco" id="heroDeco" aria-hidden="true">
+    <div class="hero-glow" style="width:230px; height:230px; top:-70px; left:-60px;
+         background:#5b6ede; animation-duration:11s;"></div>
+    <div class="hero-glow" style="width:190px; height:190px; bottom:-60px; right:-50px;
+         background:#7b8bf0; animation-duration:14s; animation-delay:-4s;"></div>
+  </div>
+
   <div class="wrap">
     <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
       <path d="M50 20 L80 44 v32 a5 5 0 0 1-5 5 H25 a5 5 0 0 1-5-5 V44 Z"
@@ -350,6 +439,62 @@
   // Aviso para quien abre la página desde una computadora.
   if (!/Android/i.test(navigator.userAgent)) {
     document.getElementById('notice').classList.add('show');
+  }
+
+  /* ---------- Fondo animado ----------
+     Iconos del propio sistema: casa, asistencia registrada, reconocimiento
+     facial, red Wi-Fi, horario y acceso. Se dibujan en dos capas: flotando en
+     el encabezado y ascendiendo por el resto de la página. */
+
+  const svg = (d, extra = "") => `<svg viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+      stroke-linejoin="round" width="100%" height="100%">${d}${extra}</svg>`;
+
+  const ICONOS = [
+    // Casa
+    svg('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.8V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.8"/>'),
+    // Asistencia registrada
+    svg('<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>'),
+    // Reconocimiento facial
+    svg('<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M9.5 10v1M14.5 10v1M9.5 14.5s1 1.2 2.5 1.2 2.5-1.2 2.5-1.2"/>'),
+    // Red Wi-Fi
+    svg('<path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8 15.5a6 6 0 0 1 8 0"/><circle cx="12" cy="18.5" r="1.1" fill="currentColor" stroke="none"/>'),
+    // Horario de entrada y salida
+    svg('<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/>'),
+    // Acceso (puerta)
+    svg('<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h8"/><path d="M11 12h9M17 8.5 20.5 12 17 15.5"/>'),
+    // Protección
+    svg('<path d="M12 3l7 3v6c0 4.2-2.9 7.5-7 9-4.1-1.5-7-4.8-7-9V6l7-3z"/>'),
+    // Residente
+    svg('<circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 20.5a6.5 6.5 0 0 1 13 0"/>')
+  ];
+
+  // Capa del encabezado: pocas piezas, lejos del texto central.
+  const POSICIONES = [
+    { left: '6%',  top: '16%', size: 44 }, { left: '86%', top: '12%', size: 34 },
+    { left: '16%', top: '62%', size: 30 }, { left: '78%', top: '58%', size: 46 },
+    { left: '46%', top: '4%',  size: 26 }, { left: '92%', top: '38%', size: 26 }
+  ];
+
+  const deco = document.getElementById('heroDeco');
+  POSICIONES.forEach((p, i) => {
+    const el = document.createElement('i');
+    el.innerHTML = ICONOS[i % ICONOS.length];
+    el.style.cssText = `left:${p.left}; top:${p.top}; width:${p.size}px; height:${p.size}px;` +
+                       `animation-duration:${3.4 + (i % 4) * 0.9}s; animation-delay:${-i * 0.7}s;`;
+    deco.appendChild(el);
+  });
+
+  // Capa de la página: ascienden en columnas, con velocidades y retardos distintos.
+  const capa = document.getElementById('bgLayer');
+  for (let i = 0; i < 14; i++) {
+    const el = document.createElement('div');
+    el.className = 'bg-icon';
+    el.innerHTML = ICONOS[i % ICONOS.length];
+    const medida = 34 + (i % 4) * 10;
+    el.style.cssText = `left:${(i * 13 + 4) % 96}%; width:${medida}px; height:${medida}px;` +
+                       `animation-duration:${26 + (i % 5) * 7}s; animation-delay:${-i * 3.5}s;`;
+    capa.appendChild(el);
   }
 </script>
 
